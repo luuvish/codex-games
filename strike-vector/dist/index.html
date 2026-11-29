@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101013"><meta name="description" content="네온 항만에서 성층권 요새까지, 세 개의 작전 구역을 돌파하는 고속 세로 스크롤 아케이드 슈팅.">
+<title>스트라이크 벡터 · Pixel Arcade</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="wing" viewBox="0 0 38 29"><path fill="currentColor" d="M2 3h34l-5 6H8zm6 9h21l-5 6H14zm7 9h7l-4 5z"/><path fill="#ffad74" d="M2 3h34l-2 2H4z"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2m-12 3h10"/></symbol>
+<symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="play" viewBox="0 0 16 16"><path d="M3 1v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<header class="mast"><div class="mast-inner">
+<div class="brand"><svg aria-hidden="true"><use href="#wing"/></svg><span>PIXEL ARCADE</span></div>
+<div class="utilities"><button id="sound" class="utility" aria-pressed="true"><svg><use href="#volume"/></svg><span>사운드</span><b>ON</b></button><i></i><button id="full" class="utility" aria-pressed="false"><svg><use href="#expand"/></svg><span>전체 화면</span></button></div>
+</div></header>
+<main><section class="cabinet" aria-label="스트라이크 벡터 게임기">
+<div class="top-rail">
+<div class="metric"><span class="p1">1P</span><div class="meter"><span class="lab">SCORE</span><b id="score">000000</b></div></div>
+<div class="meter best"><span class="lab">HI-SCORE</span><b id="best">000000</b></div>
+<div class="stage-ind"><span class="signal" aria-hidden="true"><i></i><i></i><i></i></span><span class="lab">STAGE</span><b id="stage">01</b><span class="stage-name" id="stageName">네온 항만</span></div>
+<button id="pause" class="rail-button" aria-label="일시정지" hidden><svg><use href="#pause-icon"/></svg></button>
+</div>
+<div class="glass" id="glass">
+<canvas id="field" width="800" height="380" aria-label="전투 화면"></canvas>
+<div class="cover" id="cover"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="titlePanel" class="title-panel">
+<div class="genre"><i></i> 16-BIT SHOOT ’EM UP</div>
+<h1 aria-label="스트라이크 벡터 · Strike Vector"><canvas id="wordmark" aria-hidden="true"></canvas></h1>
+<div class="korean-title">스트라이크 벡터</div>
+<button id="start" class="launch"><svg><use href="#play"/></svg>게임 시작 <kbd>ENTER</kbd></button>
+</div>
+<div class="edition" id="edition" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="dialog" class="overlay" hidden><div class="dialog-card" role="dialog" aria-labelledby="dialogHeading" aria-modal="true"><div id="dialogTag" class="genre"></div><h2 id="dialogHeading"></h2><p id="dialogText"></p><button class="launch" id="primary"><svg><use href="#play"/></svg><span></span><kbd>ENTER</kbd></button><button class="secondary" id="home">타이틀로</button></div></div>
+<button id="touchBomb" aria-label="폭탄 사용" hidden>폭탄 <b>3</b></button>
+</div>
+<div class="bottom-rail">
+<div class="inventory"><div class="slot"><span class="lab">FIGHTER</span><canvas id="shipIcon" class="pixel-icon" width="33" height="28" aria-label="잔여 기체"></canvas><b id="lives">×03</b></div>
+<div class="slot"><span class="lab">BOMB</span><canvas id="bombIcon" class="pixel-icon" width="27" height="26" aria-label="잔여 폭탄"></canvas><b id="bombs">×03</b></div>
+<div class="slot power"><span class="lab">POWER</span><div class="power-bars" id="powerBars" aria-label="무기 레벨 1"><i></i><i></i><i></i><i></i></div></div></div>
+<span class="status" role="status"><i></i><span id="status">출격 대기</span></span>
+</div>
+</section>
+<section class="guide" aria-label="조작 안내"><h2><svg aria-hidden="true"><use href="#keyboard"/></svg>조작 안내</h2><div class="key-list">
+<span class="control"><span class="keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span><span>이동</span></span>
+<span class="control"><kbd>Z</kbd>연속 발사</span><span class="control"><kbd>X</kbd>폭탄</span><span class="control"><kbd>ESC</kbd>일시정지</span>
+</div><div class="touch-guide">드래그로 이동 · 터치 중 연속 발사</div></section>
+</main>
+<script src="art.js"></script><script src="audio.js"></script><script src="game.js"></script>
+</body></html>

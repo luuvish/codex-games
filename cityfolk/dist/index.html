@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf8ef" />
+    <title>도시공방 · 보람항</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="" />
+        <h1>도시공방</h1>
+      </div>
+      <div class="citywrap">
+        <button id="cityButton" class="citybutton" aria-expanded="false">
+          <i data-icon="pin"></i><span>보람항</span><i data-icon="chevron"></i>
+        </button>
+        <section class="popover citycard" id="cityCard" hidden>
+          <div class="card-title">
+            <i data-icon="city"></i>
+            <h2>도시 현황</h2>
+          </div>
+          <dl id="cityDetails"></dl>
+          <div class="saveinfo" id="saveInfo"></div>
+          <button id="restart" class="textbutton">새 도시 시작</button>
+        </section>
+      </div>
+      <div class="stats">
+        <div class="stat" title="도시 자금">
+          <i class="metric-icon coin" data-icon="coins"></i>
+          <div><small>도시 자금</small><strong id="money"></strong></div>
+        </div>
+        <div class="stat" title="인구">
+          <i class="metric-icon people" data-icon="people"></i>
+          <div><small>인구</small><strong id="pop"></strong></div>
+        </div>
+        <div class="stat" title="행복도">
+          <i class="metric-icon happy" data-icon="smile"></i>
+          <div><small>행복도</small><strong id="happy"></strong></div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button
+          id="sound"
+          class="round"
+          aria-label="효과음 켜기"
+          title="효과음 켜기"
+        >
+          <i data-icon="soundoff"></i></button
+        ><button
+          id="help"
+          class="round"
+          aria-label="게임 도움말"
+          title="게임 도움말"
+        >
+          <i data-icon="help"></i>
+        </button>
+      </div>
+    </header>
+    <main id="game">
+      <canvas
+        id="world"
+        tabindex="0"
+        aria-label="보람항 도시 지도. 방향키로 칸을 선택하고 Enter 키로 선택한 도구를 사용하세요."
+      ></canvas>
+      <aside class="mission paper">
+        <button class="mission-head" id="missionToggle" aria-expanded="true">
+          <span class="tiny-icon"><i data-icon="flag"></i></span
+          ><span>도시 과제</span><i class="fold" data-icon="chevron"></i>
+        </button>
+        <div id="missionBody">
+          <h2 id="missionTitle"></h2>
+          <div class="missionline">
+            <span id="missionText"></span><b id="missionCount"></b>
+          </div>
+          <div class="progress"><div id="progressFill"></div></div>
+        </div>
+      </aside>
+      <div class="timebar paper">
+        <i class="sun" data-icon="sun"></i><span id="date"></span>
+        <div class="divider"></div>
+        <button
+          id="pause"
+          title="일시 정지 (Space)"
+          aria-label="일시 정지"
+        ></button
+        ><button id="speed" title="시간 배속 변경">1×</button>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="inspect" class="inspect paper" hidden>
+        <button class="dismiss" id="closeInspect" aria-label="닫기">
+          <i data-icon="x"></i>
+        </button>
+        <div class="inspect-top">
+          <canvas id="inspectIcon" width="110" height="80"></canvas>
+          <div>
+            <small id="parcel"></small>
+            <h2 id="inspectTitle"></h2>
+          </div>
+        </div>
+        <p id="inspectText"></p>
+      </section>
+      <div class="compass" aria-label="지도 북쪽">
+        <span>N</span
+        ><svg viewBox="0 0 44 45" aria-hidden="true">
+          <path
+            d="M28 5 25 25 9 39 17 20Z"
+            fill="#fff9e6"
+            stroke="#716d59"
+            stroke-width="1.4"
+          />
+          <path d="m28 5-3 20-8-5Z" fill="#cc6650" />
+          <path d="m28 5-6.8 18-4.2-3Z" fill="#e88767" />
+          <path d="m9 39 12.2-16 3.8 2Z" fill="#c2bd9e" />
+        </svg>
+      </div>
+      <div class="navigation paper">
+        <button id="zoomin" title="확대 (+)" aria-label="확대">
+          <i data-icon="plus"></i></button
+        ><button id="zoomout" title="축소 (−)" aria-label="축소">
+          <i data-icon="minus"></i>
+        </button>
+        <div></div>
+        <button id="recenter" title="중심으로 이동" aria-label="중심으로 이동">
+          <i data-icon="target"></i>
+        </button>
+      </div>
+      <div class="dockwrap">
+        <div id="toolHint" class="toolhint" hidden></div>
+        <nav id="dock" class="dock paper" aria-label="건설 도구"></nav>
+        <div class="maphint">
+          <span><i data-icon="mouse"></i> 클릭하여 선택</span><em></em
+          ><span>드래그로 이동</span><em></em><span>스크롤로 확대</span>
+        </div>
+      </div>
+    </main>
+    <dialog id="dialog">
+      <div class="dialoghead">
+        <h2 id="dialogTitle"></h2>
+        <button id="closeDialog" class="round" aria-label="닫기">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <script src="model.js"></script>
+    <script src="render.js"></script>
+    <script src="world.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
